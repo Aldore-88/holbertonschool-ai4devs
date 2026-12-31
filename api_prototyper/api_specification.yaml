@@ -129,6 +129,37 @@ paths:
           $ref: '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/LimitReached'
+  /groups/join:
+    post:
+      tags: [Groups]
+      summary: Join a group as a member with an invite code (account required)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MemberJoinRequest'
+      responses:
+        '200':
+          description: Joined the group, or already a member
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Group'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/LimitReached'
   /groups/{groupId}:
     parameters:
       - $ref: '#/components/parameters/GroupId'
@@ -537,6 +568,26 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
+  /photos/{photoId}/file:
+    parameters:
+      - $ref: '#/components/parameters/PhotoId'
+    get:
+      tags: [Photos]
+      summary: Download the original photo file
+      responses:
+        '200':
+          description: Original image bytes
+          content:
+            image/*:
+              schema:
+                type: string
+                format: binary
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
 components:
   securitySchemes:
     bearerAuth:
@@ -764,6 +815,12 @@ components:
           type: string
           minLength: 1
           maxLength: 50
+    MemberJoinRequest:
+      type: object
+      required: [invite_code]
+      properties:
+        invite_code:
+          type: string
     AuthToken:
       type: object
       required: [access_token, token_type, expires_in]
@@ -1014,6 +1071,13 @@ components:
           format: uri
         filter:
           $ref: '#/components/schemas/Filter'
+        rotation:
+          type: integer
+          enum: [0, 90, 180, 270]
+        crop:
+          allOf:
+            - $ref: '#/components/schemas/Crop'
+          nullable: true
         status:
           type: string
           enum: [processing, ready, failed]
