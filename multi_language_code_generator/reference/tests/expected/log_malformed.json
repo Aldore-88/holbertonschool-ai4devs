@@ -1,0 +1,25 @@
+{
+  "total_requests": 2,
+  "unique_visitors": 2,
+  "error_count": 1,
+  "error_rate": 0.5,
+  "total_bytes": 100,
+  "status_counts": {
+    "1xx": 0,
+    "2xx": 1,
+    "3xx": 0,
+    "4xx": 0,
+    "5xx": 1
+  },
+  "top_paths": [
+    {
+      "path": "/",
+      "count": 1
+    },
+    {
+      "path": "/x",
+      "count": 1
+    }
+  ],
+  "malformed_lines": 6
+}

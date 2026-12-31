@@ -1,0 +1,29 @@
+{
+  "total_requests": 10,
+  "unique_visitors": 5,
+  "error_count": 3,
+  "error_rate": 0.3,
+  "total_bytes": 5568,
+  "status_counts": {
+    "1xx": 0,
+    "2xx": 5,
+    "3xx": 2,
+    "4xx": 2,
+    "5xx": 1
+  },
+  "top_paths": [
+    {
+      "path": "/index.html",
+      "count": 3
+    },
+    {
+      "path": "/about.html",
+      "count": 2
+    },
+    {
+      "path": "/api/data",
+      "count": 2
+    }
+  ],
+  "malformed_lines": 0
+}

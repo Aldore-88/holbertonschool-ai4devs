@@ -1,0 +1,29 @@
+{
+  "total_requests": 4,
+  "unique_visitors": 1,
+  "error_count": 4,
+  "error_rate": 1.0,
+  "total_bytes": 228,
+  "status_counts": {
+    "1xx": 0,
+    "2xx": 0,
+    "3xx": 0,
+    "4xx": 3,
+    "5xx": 1
+  },
+  "top_paths": [
+    {
+      "path": "/admin",
+      "count": 2
+    },
+    {
+      "path": "/api",
+      "count": 1
+    },
+    {
+      "path": "/wp-login.php",
+      "count": 1
+    }
+  ],
+  "malformed_lines": 0
+}
